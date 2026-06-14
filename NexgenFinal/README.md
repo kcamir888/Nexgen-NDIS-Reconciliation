@@ -1,0 +1,451 @@
+# Splana: NDIS Billing Reconciliation & Compliance Platform
+
+A web-based reconciliation and compliance intelligence platform built with **Python**, **Flask**, and **SQLite** for Australian NDIS disability service providers.
+
+Splana automates the reconciliation process between:
+
+* **ShiftCare** rostered care shifts
+* **Xero** accounting invoices
+* **NDIS Price Guide** billing limits
+
+The platform identifies billing discrepancies, compliance risks, revenue leakage, and invoicing errors through an automated reconciliation engine and interactive dashboard.
+
+---
+
+# Features
+
+## Core Reconciliation Engine
+
+* Upload and process CSV/XML datasets
+* Deterministic 3-Tier Matching Engine
+
+  * Primary Match (Exact)
+  * Secondary Match (±1 Day)
+  * Tertiary Match (Same Month)
+* Automated reconciliation between:
+
+  * ShiftCare shifts
+  * Xero invoices
+  * NDIS Price Guide
+
+---
+
+## Financial Intelligence
+
+* Revenue Leakage Detection
+
+  * Unbilled shifts
+  * Underbilled services
+* Invoice Error Cost Analysis
+
+  * Overbilling detection
+  * Quantity mismatches
+  * Rate overruns
+* Reconciled financial KPIs
+
+---
+
+## NDIS Compliance Monitoring
+
+Automatically identifies:
+
+* NDIS rate guide overruns
+* Weekend/evening claiming mismatches
+* Cancelled shift billing violations
+* Duration anomalies
+* Missing invoices
+* Unsupported support item claims
+
+---
+
+## Dashboard & Analytics
+
+* Interactive web dashboard
+* Revenue leakage visualizations
+* Compliance violation summaries
+* Participant-level analytics
+* Staff-level analytics
+* Real-time reconciliation metrics
+
+---
+
+## Sample Data Center
+
+Generate and download sample datasets directly from the application:
+
+* NDIS Price Guide
+* ShiftCare Care Shifts
+* Xero Invoices
+
+Supported formats:
+
+* CSV
+* XML
+
+---
+
+## User Management
+
+Pre-seeded role-based access control:
+
+| Role      | Access                  |
+| --------- | ----------------------- |
+| Admin     | Full Permissions        |
+| Finance   | Upload & Reconciliation |
+| Read-Only | View Reports            |
+
+---
+
+# Technology Stack
+
+* Python
+* Flask
+* SQLite
+* HTML/CSS
+* Bootstrap
+* CSV Processing
+* XML Processing
+* JavaScript
+
+---
+
+# Recommended Project Structure
+
+```text
+bhawana/
+│
+├── app.py
+├── database.py
+├── generate_mock_data.py
+│
+├── verify_reconciliation.py
+├── verify_xml.py
+├── verify_reconciled_totals.py
+│
+├── requirements.txt
+│
+├── sample_data/
+│   ├── ndis_price_guide.csv
+│   ├── shiftcare_shifts.csv
+│   ├── xero_invoices.csv
+│   └── *.xml
+│
+├── templates/
+├── static/
+│
+├── system_design_document_addendum.md
+├── Splana_Final_Report_Changes.md
+│
+└── .venv/
+```
+
+---
+
+# Installation
+
+## 1. Clone Repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd bhawana
+```
+
+---
+
+## 2. Create Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+---
+
+## 3. Activate Virtual Environment
+
+### Windows PowerShell
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Windows Command Prompt
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+### macOS / Linux
+
+```bash
+source .venv/bin/activate
+```
+
+---
+
+## 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# Generate Sample Data
+
+Create mock CSV and XML datasets:
+
+```bash
+python generate_mock_data.py
+```
+
+Generated files are stored in:
+
+```text
+sample_data/
+```
+
+---
+
+# Initialize Database
+
+Run:
+
+```bash
+python database.py
+```
+
+This will:
+
+* Create SQLite database tables
+* Seed demo users
+* Load initial sample data
+
+---
+
+# Launch Application
+
+Start the Flask server:
+
+```bash
+python app.py
+```
+
+Open:
+
+```text
+http://127.0.0.1:5000
+```
+
+---
+
+# Login Credentials
+
+Use the pre-seeded accounts below:
+
+| Role      | Username / Email                                      | Password   |
+| --------- | ----------------------------------------------------- | ---------- |
+| Admin     | [admin@splana.com.au](mailto:admin@splana.com.au)     | admin123   |
+| Finance   | [finance@splana.com.au](mailto:finance@splana.com.au) | finance123 |
+| Read-Only | [read@splana.com.au](mailto:read@splana.com.au)       | read123    |
+
+---
+
+# Verification & Testing
+
+Validate reconciliation calculations and data ingestion.
+
+## Verify Dashboard Totals
+
+```bash
+python verify_reconciled_totals.py
+```
+
+Ensures:
+
+* KPI totals match dashboard metrics
+* Revenue leakage calculations reconcile correctly
+* Invoice error calculations reconcile correctly
+
+---
+
+## Verify CSV Reconciliation
+
+```bash
+python verify_reconciliation.py
+```
+
+Validates:
+
+* Matching engine logic
+* CSV ingestion
+* Revenue calculations
+
+---
+
+## Verify XML Reconciliation
+
+```bash
+python verify_xml.py
+```
+
+Validates:
+
+* XML ingestion
+* XML reconciliation consistency
+* Matching engine compatibility
+
+---
+
+# Simulating a Full Reconciliation Workflow
+
+To demonstrate the platform from scratch:
+
+### Step 1
+
+Login as:
+
+```text
+admin@splana.com.au
+```
+
+or
+
+```text
+finance@splana.com.au
+```
+
+---
+
+### Step 2
+
+Navigate to:
+
+```text
+Dashboard → Download Sample Datasets
+```
+
+Download:
+
+* NDIS Price Guide
+* ShiftCare Care Shifts
+* Xero Invoices
+
+---
+
+### Step 3
+
+Navigate to:
+
+```text
+Upload Center
+```
+
+Upload each file into its corresponding category.
+
+---
+
+### Step 4
+
+The reconciliation engine automatically:
+
+* Matches shifts and invoices
+* Applies NDIS price guide validation
+* Detects compliance issues
+* Calculates financial KPIs
+* Updates dashboard metrics
+
+---
+
+# Technical Documentation
+
+Additional technical references:
+
+## system_design_document_addendum.md
+
+Contains:
+
+* Matching algorithm analysis
+* Date-slippage investigation
+* False-positive match analysis
+* Production deployment recommendations
+* Integration architecture notes
+
+---
+
+## Splana_Final_Report_Changes.md
+
+Contains:
+
+* Final report update guidance
+* Dashboard metric corrections
+* Table and chart revision notes
+* Presentation update checklist
+
+---
+
+# Useful Commands
+
+## Start Application
+
+```bash
+python app.py
+```
+
+---
+
+## Generate Sample Data
+
+```bash
+python generate_mock_data.py
+```
+
+---
+
+## Verify Reconciliation
+
+```bash
+python verify_reconciliation.py
+```
+
+---
+
+## Verify XML
+
+```bash
+python verify_xml.py
+```
+
+---
+
+## Verify Dashboard Totals
+
+```bash
+python verify_reconciled_totals.py
+```
+
+---
+
+## Deactivate Virtual Environment
+
+```bash
+deactivate
+```
+
+---
+
+# Notes
+
+> [!IMPORTANT]
+> Ensure Python is installed and added to your system PATH before running the application.
+
+> [!TIP]
+> Use PowerShell on Windows for the smoothest virtual environment activation experience.
+
+> [!NOTE]
+> The prototype ships with sample NDIS datasets and seeded users to allow immediate demonstration of reconciliation, compliance monitoring, and financial analytics capabilities.
+
+---
+
+# License
+
+This project is intended for educational, research, demonstration, and internal development purposes.
